@@ -34,7 +34,8 @@ Chaque dossier est autonome et contient :
 
 Pour consulter un TP, le plus simple est de commencer par son compte rendu PDF.
 
-## Remarques
+## Notes importantes
 
-- Le jeu de données `transactions.csv` n'est pas inclus : il est versionné avec DVC (fichiers `.dvc`) et stocké hors du dépôt.
-- Les clés d'API visibles dans les TP 10 et 11 (`admin`, `k3y-ex3mple-2026`, `cle-app-mobile-tp11`…) sont des clés d'exercice, valables uniquement pour une API lancée en local : elles servent justement à montrer les risques étudiés dans ces TP. Les vraies clés restent dans des fichiers `.env` non versionnés.
+- **Données DVC :** Le jeu de données `transactions.csv` n'est pas directement inclus dans ce dépôt. Il est versionné avec DVC (`.dvc`) et stocké dans un espace de stockage externe. Sa récupération nécessite l'accès au remote DVC correspondant.
+
+- **Clés d'API des TP10 et TP11 :** Les valeurs visibles (`admin`, `k3y-ex3mple-2026`, `cle-app-mobile-tp11`, etc.) sont des clés fictives utilisées exclusivement à des fins pédagogiques pour les démonstrations en environnement local. Elles illustrent les problématiques de sécurité abordées dans les travaux pratiques. Les véritables clés et variables sensibles sont conservées dans des fichiers `.env` non versionnés.
