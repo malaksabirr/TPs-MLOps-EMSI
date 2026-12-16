@@ -1,0 +1,3 @@
+Transaction {'montant': {'type': 'number', 'maximum': 1000000.0, 'exclusiveMinimum': 0.0}, 'anciennete': {'type': 'integer', 'maximum': 600.0, 'minimum': 0.0}, 'freq_24h': {'type': 'integer', 'maximum': 500.0, 'minimum': 0.0}, 'nuit': {'type': 'integer', 'maximum': 1.0, 'minimum': 0.0}} requis: ['montant', 'anciennete', 'freq_24h', 'nuit']
+Prediction {'fraude': {'type': 'boolean'}, 'probabilite': {'type': 'number'}, 'version_modele': {'type': 'string'}, 'id_requete': {'type': 'string'}} requis: ['fraude', 'probabilite', 'version_modele', 'id_requete']
+codes /v1/predict : ['200', '422']

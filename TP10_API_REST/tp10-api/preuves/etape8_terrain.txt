@@ -1,0 +1,22 @@
+API_KEY=<CLE> (43 caracteres, masquee ici)
+$ python appel.py GET https://localhost:8443/health
+200 OK
+{"statut":"ok","modele_charge":true}
+
+$ python appel.py POST https://localhost:8443/v1/predict --cle <CLE>
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"14f75d25"}
+
+$ python appel.py POST http://localhost:8001/v1/predict --cle admin
+200 OK
+{"fraude":true,"probabilite":0.8899}
+
+## terminal 2
+INFO:     Loading environment from '.env'
+INFO:     Started server process [26411]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:8443 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55838 - "GET /health HTTP/1.1" 200 OK
+2026-12-05 15:51:03,207 INFO prediction id=14f75d25 version=1.0.0 proba=0.8899 duree_ms=62.9
+INFO:     127.0.0.1:55841 - "POST /v1/predict HTTP/1.1" 200 OK

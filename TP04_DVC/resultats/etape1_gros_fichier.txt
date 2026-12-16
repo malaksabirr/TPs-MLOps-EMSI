@@ -1,0 +1,11 @@
+Etape 1 - mesurer le probleme (dans un clone de demonstration)
+$ du -sh .git   # avant
+ 20M	.git
+$ du -h data/gros.csv
+ 31M	data/gros.csv
+$ git add data/gros.csv && git commit -m "test: gros fichier"
+$ du -sh .git   # apres le commit
+ 34M	.git
+$ git reset --hard HEAD~1 && rm -f data/gros.csv
+$ du -sh .git   # apres annulation
+ 34M	.git

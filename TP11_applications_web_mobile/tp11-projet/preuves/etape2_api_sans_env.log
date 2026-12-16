@@ -1,0 +1,12 @@
+2026-12-05 23:24:20,041 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     Started server process [33550]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57108 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57110 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57112 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33550]

@@ -1,0 +1,55 @@
+### Test 1 - application, Mme Benali
+test1_benali: montant=1800 -> 'Fraude probable\nProbabilite : 0.8899\nmodele 1.0.0 - ref. a747d374'  (0.2 s)
+
+### Test 2 - application, montant = -5
+test2_moins5: montant=-5 -> 'Donnees saisies invalides.'  (0.1 s)
+[console error] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+
+### Test 3 - mauvaise cle (config.js : cle -> cle-perdue)
+export const API = { url: 'http://localhost:8000', cle: 'cle-perdue' };
+test3_mauvaise_cle: montant=1800 -> 'Application non autorisee.'  (0.1 s)
+[console error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+(bonne cle remise)
+export const API = { url: 'http://localhost:8000', cle: 'cle-app-mobile-tp11' };
+
+### Test 4 - conteneur arrete
+$ docker stop fraude-tp11
+fraude-tp11
+test4_conteneur_arrete_application: montant=1800 -> 'Pas de connexion au service.'  (0.1 s)
+[console error] Failed to load resource: net::ERR_CONNECTION_REFUSED
+test4_conteneur_arrete_django: montant=1800 -> ['Service de prediction indisponible, reessayez plus tard.']
+$ docker start fraude-tp11
+fraude-tp11
+
+### Test 5 - API muette (config.js : port 8000 -> 8998, serveur muet du terminal 4)
+export const API = { url: 'http://localhost:8998', cle: 'cle-app-mobile-tp11' };
+test5_api_muette: montant=1800 -> 'Le service ne repond pas, reessayez.'  (8.1 s)
+(port 8000 remis)
+export const API = { url: 'http://localhost:8000', cle: 'cle-app-mobile-tp11' };
+
+### Test 6 - application web sans CORS
+$ docker rm -f fraude-tp11
+fraude-tp11
+$ docker run -d --name sans-cors -p 8000:8000 -e API_KEY=cle-app-mobile-tp11 fraude-api:tp11
+4565279c5740e9983c0686788761c3a2799e6639aa6f6675fee9cf4c69e44c97
+test6_sans_cors: montant=1800 -> 'Pas de connexion au service.'  (0.1 s)
+[console error] Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+[console error] Failed to load resource: net::ERR_FAILED
+$ docker logs sans-cors
+2026-12-15 11:45:32,759 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     151.101.128.223:50712 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+$ docker rm -f sans-cors
+sans-cors
+$ docker run -d --name fraude-tp11 -p 8000:8000 --env-file .env fraude-api:tp11
+b2c78ea414a10f419b128e49ff6a2210b6d01d0b1c7742525cde21b56ee5f67f
+
+### Test 7 - site Django, montant = -5
+test7_django_moins5: montant=-5 -> ['Assurez-vous que cette valeur est supérieure ou égale à 0.01.']
+lignes du journal de l'API avant : 5, apres : 5
+verification en base : 0 enregistrement avec montant < 0
+
+### Test 8 - telephone en mode avion : NON JOUE (pas de telephone ni d'Expo Go sur ce poste)

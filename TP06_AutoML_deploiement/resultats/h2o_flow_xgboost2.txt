@@ -1,0 +1,17 @@
+Modele : XGBoost_2_AutoML_1_20261215_162121 (projet AutoML_1_20261215_162121, recherche relancee le 15/12/2026)
+Ordre des variables (VARIABLE IMPORTANCES) :
+  variable  scaled_importance
+   montant              1.000
+  freq_24h              0.397
+anciennete              0.380
+      nuit              0.232
+Matrice TRAINING METRICS (seuil max F1) :
+           0     1  Error           Rate
+    0 3271.0  45.0 0.0136  (45.0/3316.0)
+    1   31.0 403.0 0.0714   (31.0/434.0)
+Total 3302.0 448.0 0.0203  (76.0/3750.0)
+Matrice CROSS VALIDATION METRICS (seuil max F1) :
+           0     1  Error            Rate
+    0 3226.0  90.0 0.0271   (90.0/3316.0)
+    1   62.0 372.0 0.1429    (62.0/434.0)
+Total 3288.0 462.0 0.0405  (152.0/3750.0)

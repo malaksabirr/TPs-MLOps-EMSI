@@ -1,0 +1,35 @@
+$ dvc exp run -S entrainement.max_depth=8
+'data/transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+Running stage 'evaluer':
+Ran experiment(s): balmy-hulk
+$ dvc exp run -S entrainement.max_depth=16
+'data/transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+Running stage 'evaluer':
+Ran experiment(s): pudgy-magi
+$ dvc exp run -S entrainement.n_estimators=600 -S entrainement.max_depth=20
+'data/transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+Running stage 'evaluer':
+Ran experiment(s): licht-coat
+$ dvc exp show --only-changed --drop Created
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  Experiment                     f1   precision   recall   entrainement.n_estimators   entrainement.max_depth   models/model.pkl                  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  workspace                  0.8593       0.876   0.8433   600                         20                       c6704a5fc157eec658585142c2a91e0f  
+  main                       0.8636      0.8769   0.8507   300                         12                       c370bd407fc68a17cb8e3cf9de76d10e  
+  ├── d4f0c9c [licht-coat]   0.8593       0.876   0.8433   600                         20                       c6704a5fc157eec658585142c2a91e0f  
+  ├── cd7a53f [pudgy-magi]   0.8626      0.8828   0.8433   300                         16                       601545622097d75ed08f7dfa1308ff9f  
+  └── 2b1da3d [balmy-hulk]   0.8594      0.9016   0.8209   300                         8                        435781f82c73b914feb8bf4bf4c76bb1  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+$ dvc metrics diff HEAD
+Path                  Metric     HEAD    workspace    Change
+reports/metrics.json  f1         0.8636  0.8593       -0.0043
+reports/metrics.json  precision  0.8769  0.876        -0.0009
+reports/metrics.json  recall     0.8507  0.8433       -0.0074
+$ git log --oneline -1   # aucun commit cree
+ad53b8f TP7 : parametres de reference du pipeline (300 arbres, profondeur 12)

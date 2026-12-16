@@ -1,0 +1,32 @@
+## Diagnostic : API lancee SANS --env-file .env (API_KEY fournie seule)
+2026-12-05 23:24:20,041 INFO origines web autorisees (CORS) : AUCUNE
+http://localhost:8081    -> 400 REFUSEE
+http://localhost:8082    -> 400 REFUSEE
+http://localhost:9999    -> 400 REFUSEE
+(API arretee apres le test : processus uvicorn lance avec API_KEY=x seulement, sans --env-file .env)
+
+## API normale
+INFO:     Loading environment from '.env'
+2026-12-05 23:24:28,109 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [33588]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+$ python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"37f1e92b"}
+
+$ python verifier_cors.py
+http://localhost:8081    -> 200 autorisee
+http://localhost:8082    -> 200 autorisee
+http://localhost:9999    -> 400 REFUSEE
+
+## Etape 3 : adresse du poste : 192.168.0.100
+$ python appel.py GET http://192.168.0.100:8000/health
+(1er essai : delai depasse de 10 s ; le pare-feu de macOS est actif. Rejoue juste apres :)
+200 OK
+{"statut":"ok","modele_charge":true}

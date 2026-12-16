@@ -1,0 +1,4 @@
+## Flask version1
+Benali      :  Fraude probable : probabilite 0.8899
+montant -5  :  Transaction normale : probabilite 0.0011
+montant abc : Tous les champs doivent etre des nombres.

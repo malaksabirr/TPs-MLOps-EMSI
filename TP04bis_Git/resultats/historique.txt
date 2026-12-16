@@ -1,0 +1,14 @@
+* 25ea9f3 (HEAD -> main, origin/main, origin/HEAD) chore: stockage DVC
+* 2253319 data: transactions sous DVC
+* 1ec86eb chore: initialisation DVC
+* 2443a7a docs: auteurs
+*   2e3750e Merge branch 'essai-a'
+|\  
+| * d72da4f (essai-a) exp: profondeur 8
+* | 3fec24c exp: profondeur 12
+|/  
+* 90266fd exp: profondeur 14 (F1 0.8593)
+* 8ea34d2 Revert "exp: profondeur 10 (F1 0.8626)"
+* abfccff (tag: v1) exp: profondeur 10 (F1 0.8626)
+* 1d00b70 feat: generation des donnees et entrainement
+* 3a61e60 docs: ajout du README

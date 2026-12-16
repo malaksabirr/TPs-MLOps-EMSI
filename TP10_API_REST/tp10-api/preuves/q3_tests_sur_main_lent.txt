@@ -1,0 +1,4 @@
+## Q3 : les 5 tests, lances sur api/main_lent.py (copie de tests/test_api.py, seul l import change)
+$ python -m pytest -q -p no:dash test_api_lent.py
+.....                                                                    [100%]
+5 passed in 4.38s

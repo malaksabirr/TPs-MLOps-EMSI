@@ -1,0 +1,51 @@
+--- terminal (Salma, dans atelier-git)
+$ git init --bare ../serveur.git
+Initialized empty Git repository in /Users/mac/tp-git/serveur.git/
+$ git remote add origin ../serveur.git && git remote -v
+origin	../serveur.git (fetch)
+origin	../serveur.git (push)
+$ git push -u origin main --tags
+To ../serveur.git
+ * [new branch]      main -> main
+ * [new tag]         v1 -> v1
+branch 'main' set up to track 'origin/main'.
+
+--- terminal (le collegue)
+$ git clone serveur.git collegue
+Cloning into 'collegue'...
+done.
+$ ls collegue   # pas de dossier data/
+README.md
+donnees.py
+train.py
+$ git log --oneline -3
+2e3750e Merge branch 'essai-a'
+3fec24c exp: profondeur 12
+d72da4f exp: profondeur 8
+$ echo 'Auteurs : Malak Sabir.' >> README.md && git commit -qam 'docs: auteurs'
+$ git push
+To /Users/mac/tp-git/serveur.git
+   2e3750e..2443a7a  main -> main
+
+--- terminal (Salma)
+$ git status | head -2
+On branch main
+Your branch is up to date with 'origin/main'.
+$ git fetch
+From ../serveur
+   2e3750e..2443a7a  main       -> origin/main
+$ git status | head -3
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+$ git pull
+Updating 2e3750e..2443a7a
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+$ git log --oneline -3
+2443a7a docs: auteurs
+2e3750e Merge branch 'essai-a'
+3fec24c exp: profondeur 12
+$ tail -1 README.md
+Auteurs : Malak Sabir.

@@ -1,0 +1,4 @@
+-rw-------@ 1 mac  staff   150M Dec  4 11:27 fraude-api-1.0.tar
+{"schemaVersion":2,"mediaType":"application/vnd.oci.image.index.v1+json","manifests":[{"mediaType":"application/vnd.oci.image.index.v1+json","digest":"sha256:cc6f424e2e3bc1ab39ca0d7595aeef940d766df48d632c058c4a0035599e1afb","size":856,"annotations":{"io.containerd.image.name":"docker.io/library/fraude-api:1.0","org.opencontainers.image.ref.name":"1.0"}}]}
+REPOSITORY   TAG       IMAGE ID                                                                  CREATED          SIZE
+fraude-api   1.0       sha256:cc6f424e2e3bc1ab39ca0d7595aeef940d766df48d632c058c4a0035599e1afb   37 minutes ago   691MB

@@ -1,0 +1,56 @@
+$ curl -sv http://localhost:8000/health
+* Host localhost:8000 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+*   Trying [::1]:8000...
+* connect to ::1 port 8000 from ::1 port 53355 failed: Connection refused
+*   Trying 127.0.0.1:8000...
+* Connected to localhost (127.0.0.1) port 8000
+> GET /health HTTP/1.1
+> Host: localhost:8000
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< date: Sat, 05 Dec 2026 15:48:44 GMT
+< server: uvicorn
+< content-length: 36
+< content-type: application/json
+< 
+{ [36 bytes data]
+* Connection #0 to host localhost left intact
+{"statut":"ok","modele_charge":true}
+
+$ python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+
+$ python appel.py GET http://localhost:8000/v1/model-info
+200 OK
+{"version_modele":"1.0.0","variables":["montant","anciennete","freq_24h","nuit"]}
+
+$ python appel.py POST http://localhost:8000/v1/predict
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"d8ac77b4"}
+
+$ python appel.py POST http://localhost:8000/v1/predict montant=-5
+422 Unprocessable Entity
+{"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":-5,"ctx":{"gt":0.0}}]}
+
+$ python appel.py POST http://localhost:8000/v1/predict pays=MA
+422 Unprocessable Entity
+{"detail":[{"type":"extra_forbidden","loc":["body","pays"],"msg":"Extra inputs are not permitted","input":"MA"}]}
+
+$ python appel.py GET http://localhost:8000/v1/predict
+405 Method Not Allowed
+{"detail":"Method Not Allowed"}
+
+$ python appel.py POST http://localhost:8000/predict
+404 Not Found
+{"detail":"Not Found"}
+
+$ python appel.py POST http://localhost:8000/v1/predict montant=0
+422 Unprocessable Entity
+{"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":0,"ctx":{"gt":0.0}}]}
+

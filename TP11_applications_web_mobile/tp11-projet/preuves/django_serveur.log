@@ -1,0 +1,55 @@
+Watching for file changes with StatReloader
+[05/Dec/2026 23:26:26] "GET / HTTP/1.1" 200 1854
+[05/Dec/2026 23:26:26] "POST / HTTP/1.1" 200 2002
+[05/Dec/2026 23:26:26] "GET / HTTP/1.1" 200 1854
+[05/Dec/2026 23:26:26] "POST / HTTP/1.1" 200 2075
+[05/Dec/2026 23:26:26] "GET / HTTP/1.1" 200 1854
+[05/Dec/2026 23:26:26] "POST / HTTP/1.1" 200 1990
+[05/Dec/2026 23:26:26] "GET / HTTP/1.1" 200 1854
+[05/Dec/2026 23:26:26] "POST / HTTP/1.1" 200 2000
+[05/Dec/2026 23:26:28] "GET / HTTP/1.1" 200 1854
+[05/Dec/2026 23:26:28] "POST / HTTP/1.1" 200 1978
+[05/Dec/2026 23:26:34] "GET /admin/login/ HTTP/1.1" 200 4380
+[05/Dec/2026 23:26:35] "POST /admin/login/ HTTP/1.1" 302 0
+[05/Dec/2026 23:26:35] "GET /admin/fraude/verification/ HTTP/1.1" 200 13712
+[15/Dec/2026 11:43:30] "GET / HTTP/1.1" 200 1854
+[15/Dec/2026 11:43:31] "POST / HTTP/1.1" 200 2002
+[15/Dec/2026 11:43:49] "GET /admin/fraude/verification/ HTTP/1.1" 200 14371
+[15/Dec/2026 11:43:49] "GET /static/admin/css/dark_mode.css HTTP/1.1" 200 3583
+[15/Dec/2026 11:43:49] "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2814
+[15/Dec/2026 11:43:49] "GET /static/admin/css/changelists.css HTTP/1.1" 200 6216
+[15/Dec/2026 11:43:49] "GET /static/admin/js/theme.js HTTP/1.1" 200 1708
+[15/Dec/2026 11:43:49] "GET /static/admin/css/responsive.css HTTP/1.1" 200 15025
+[15/Dec/2026 11:43:49] "GET /static/admin/css/base.css HTTP/1.1" 200 24538
+[15/Dec/2026 11:43:49] "GET /static/admin/js/jquery.init.js HTTP/1.1" 200 349
+[15/Dec/2026 11:43:49] "GET /static/admin/js/core.js HTTP/1.1" 200 6432
+[15/Dec/2026 11:43:49] "GET /admin/jsi18n/ HTTP/1.1" 200 9539
+[15/Dec/2026 11:43:49] "GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 200 11452
+[15/Dec/2026 11:43:49] "GET /static/admin/js/urlify.js HTTP/1.1" 200 9985
+[15/Dec/2026 11:43:49] "GET /static/admin/js/actions.js HTTP/1.1" 200 8999
+[15/Dec/2026 11:43:49] "GET /static/admin/js/prepopulate.js HTTP/1.1" 200 1575
+[15/Dec/2026 11:43:49] "GET /static/admin/img/icon-no.svg HTTP/1.1" 200 645
+[15/Dec/2026 11:43:49] "GET /static/admin/img/icon-yes.svg HTTP/1.1" 200 558
+[15/Dec/2026 11:43:49] "GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 200 285314
+[15/Dec/2026 11:43:49] "GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 200 325171
+[15/Dec/2026 11:43:49] "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3208
+[15/Dec/2026 11:43:49] "GET /static/admin/js/filters.js HTTP/1.1" 200 1099
+[15/Dec/2026 11:43:49] "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 593
+[15/Dec/2026 11:43:49] "GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 200 928
+[15/Dec/2026 11:43:49] "GET /static/admin/img/tooltag-add.svg HTTP/1.1" 200 593
+[15/Dec/2026 11:44:51] "GET / HTTP/1.1" 200 1854
+[15/Dec/2026 11:44:52] "POST / HTTP/1.1" 200 1978
+[15/Dec/2026 11:45:44] "GET / HTTP/1.1" 200 1854
+[15/Dec/2026 11:45:44] "POST / HTTP/1.1" 200 2075
+[15/Dec/2026 11:46:24] "GET / HTTP/1.1" 200 1854
+[15/Dec/2026 11:46:24] "POST / HTTP/1.1" 200 2075
+Performing system checks...
+
+System check identified no issues (0 silenced).
+December 05, 2026 - 23:26:23
+Django version 6.1.4, using settings 'banque.settings'
+Starting WSGI development server at http://127.0.0.1:8080/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.1/howto/deployment/

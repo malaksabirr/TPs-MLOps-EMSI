@@ -1,0 +1,13 @@
+## Q4 : version securisee avec --workers 2 (port 8444, HTTP), limite 60/min
+$ uvicorn api.main_securisee:app --port 8444 --workers 2 --env-file .env
+$ python attaques/inonder.py http://localhost:8444/v1/predict <CLE> 150
+150 requetes en 2.6 s
+  HTTP 200 : 60
+  HTTP 429 : 90
+
+
+## Meme test, mais une nouvelle connexion par requete (requests.post sans Session), 150 requetes, 20 clients en parallele
+  HTTP 200 : 120
+  HTTP 429 : 30
+## Nombre de predictions journalisees par le serveur (les 2 processus ensemble)
+120

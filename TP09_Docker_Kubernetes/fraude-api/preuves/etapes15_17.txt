@@ -1,0 +1,52 @@
+## Client 10 s, 2 replicas
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-5646748c6d-9p5bc   1/1     Running   0          4m5s
+fraude-api-5646748c6d-p6fjf   1/1     Running   0          3m54s
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+12:00:45 {'v2.0': 17} pods: 2 erreurs: 0
+12:00:47 {'v2.0': 22} pods: 2 erreurs: 0
+12:00:49 {'v2.0': 14} pods: 2 erreurs: 0
+12:00:51 {'v2.0': 23} pods: 2 erreurs: 0
+12:00:53 {'v2.0': 24} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-5646748c6d-9p5bc': 53, 'fraude-api-5646748c6d-p6fjf': 47}
+pod "client" deleted from default namespace
+## Auto-reparation : suppression d'un pod
+$ kubectl delete pod fraude-api-5646748c6d-9p5bc
+pod "fraude-api-5646748c6d-9p5bc" deleted from default namespace
+NAME                          READY   STATUS        RESTARTS   AGE
+fraude-api-5646748c6d-9p5bc   1/1     Terminating   0          4m19s
+fraude-api-5646748c6d-p6fjf   1/1     Running       0          4m8s
+fraude-api-5646748c6d-wdvkf   0/1     Running       0          1s
+deployment.apps/fraude-api condition met
+deployment "fraude-api" successfully rolled out
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-5646748c6d-p6fjf   1/1     Running   0          4m26s
+fraude-api-5646748c6d-wdvkf   1/1     Running   0          19s
+## Passage a 4 replicas
+deployment.apps/fraude-api scaled
+NAME                          READY   STATUS              RESTARTS   AGE
+fraude-api-5646748c6d-6mcb4   0/1     ContainerCreating   0          0s
+fraude-api-5646748c6d-m2w5v   0/1     ContainerCreating   0          0s
+fraude-api-5646748c6d-p6fjf   1/1     Running             0          4m26s
+fraude-api-5646748c6d-wdvkf   1/1     Running             0          19s
+Waiting for deployment "fraude-api" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "fraude-api" rollout to finish: 3 of 4 updated replicas are available...
+deployment "fraude-api" successfully rolled out
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-5646748c6d-6mcb4   1/1     Running   0          12s
+fraude-api-5646748c6d-m2w5v   1/1     Running   0          12s
+fraude-api-5646748c6d-p6fjf   1/1     Running   0          4m38s
+fraude-api-5646748c6d-wdvkf   1/1     Running   0          31s
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+12:01:29 {'v2.0': 19} pods: 4 erreurs: 0
+12:01:31 {'v2.0': 17} pods: 4 erreurs: 0
+12:01:33 {'v2.0': 20} pods: 4 erreurs: 0
+12:01:36 {'v2.0': 18} pods: 4 erreurs: 0
+12:01:38 {'v2.0': 15} pods: 3 erreurs: 0
+reponses par pod : {'fraude-api-5646748c6d-p6fjf': 32, 'fraude-api-5646748c6d-m2w5v': 17, 'fraude-api-5646748c6d-6mcb4': 21, 'fraude-api-5646748c6d-wdvkf': 19}
+pod "client" deleted from default namespace
+## Retour a 2 replicas
+deployment.apps/fraude-api scaled
+Get "https://127.0.0.1:51139/api/v1/namespaces/default/pods?limit=500": dial tcp 127.0.0.1:51139: connect: connection refused - error from a previous attempt: read tcp 127.0.0.1:51731->127.0.0.1:51139: read: connection reset by peer

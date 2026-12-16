@@ -1,0 +1,22 @@
+$ echo 'print("ligne de test a jeter")' >> train.py
+$ git status --short
+ M train.py
+$ git restore train.py
+$ git status --short   # (rien)
+$ echo 'brouillon' > notes.txt && git add notes.txt
+$ git status --short
+A  notes.txt
+$ git restore --staged notes.txt
+$ git status --short
+?? notes.txt
+$ git revert --no-edit HEAD
+[main 8ea34d2] Revert "exp: profondeur 10 (F1 0.8626)"
+ Date: Tue Dec 15 16:39:08 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ grep '^MAX_DEPTH' train.py
+MAX_DEPTH = 6 # profondeur des arbres
+$ git log --oneline
+8ea34d2 Revert "exp: profondeur 10 (F1 0.8626)"
+abfccff exp: profondeur 10 (F1 0.8626)
+1d00b70 feat: generation des donnees et entrainement
+3a61e60 docs: ajout du README

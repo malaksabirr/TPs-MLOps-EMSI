@@ -1,0 +1,26 @@
+$ python src/h2o_xai.py
+modele explique : XGBoost_2_AutoML_1_20261215_162121
+  variable  scaled_importance
+   montant              1.000
+  freq_24h              0.397
+anciennete              0.380
+      nuit              0.232
+Mme Benali (log-cote) : {'montant': 3.692, 'anciennete': 1.189, 'freq_24h': -0.357, 'nuit': 3.518, 'BiasTerm': -2.49}
+P(fraude) = 0.996
+graphique ecrit
+
+Verification : -2,490 + 3,692 + 1,189 - 0,357 + 3,518 = 5,552  et  1 / (1 + e^-5,552) = 0,996
+
+Classement de la recherche AutoML (meme recherche qu'au TP 6, projet AutoML_1_20261215_162121) :
+StackedEnsemble_AllModels_1      auc 0.987324
+StackedEnsemble_BestOfFamily_1   auc 0.987016
+XGBoost_2                        auc 0.986852
+GBM_1                            auc 0.985400
+XGBoost_1                        auc 0.985229
+XGBoost_3                        auc 0.985170
+GBM_2                            auc 0.983293
+GBM_3                            auc 0.981224
+GBM_4                            auc 0.980991
+GLM_1                            auc 0.978213
+DRF_1                            auc 0.978108
+XRT_1                            auc 0.977388

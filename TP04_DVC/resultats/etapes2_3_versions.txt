@@ -1,0 +1,27 @@
+Etapes 2 et 3 - les deux versions du jeu de donnees (pointeurs commites et etiquetes)
+$ git show v1:data/transactions.csv.dvc
+outs:
+- md5: 6203c87193e8cda3ca48b453c49dbca0
+  size: 80901
+  hash: md5
+  path: transactions.csv
+$ git show v2:data/transactions.csv.dvc
+outs:
+- md5: 06a6b2728dcfb78f575b97597a72cc9a
+  size: 81373
+  hash: md5
+  path: transactions.csv
+$ ls -l data/transactions.csv.dvc
+97 octets  data/transactions.csv.dvc
+$ cat .dvc/config
+[core]
+    remote = local
+['remote "local"']
+    url = /Users/mac/dvcstore
+$ git log --oneline --decorate v1~1..v3
+4d5eb9c (tag: v3) pipeline DVC complet
+58901c5 pipeline DVC (baseline)
+1652292 pipeline DVC (baseline)
+29ca061 chore: data/prepare et model.pkl passent sous controle de DVC
+8c02fa4 (tag: v2) data: jeu de donnees v2
+4171c5a (tag: v1) chore: remote DVC

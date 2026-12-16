@@ -1,0 +1,27 @@
+## Brouillon avec debug=True
+$ python attaques/provoquer_erreur.py http://localhost:8001/v1/predict admin
+HTTP 500 - 5123 caracteres de reponse
+chemin et ligne du code : File "/Users/mac/tp1_MLops/tp-mlops/tp10-api/api/brouillon.py", line 22, in predict
+instruction fautive     : p = float(modele.predict_proba(X)[0, 1])
+bibliotheques visibles  : anyio, fastapi, pandas, sklearn, starlette
+derniere ligne          : ValueError: could not convert string to float: 'abc'
+
+## Version securisee
+$ python attaques/provoquer_erreur.py https://localhost:8443/v1/predict <CLE>
+HTTP 429 - 56 caracteres de reponse
+reponse                 : {"detail":"trop de requetes, reessayez dans une minute"}
+
+$ sed -i "" "s/debug=True/debug=False/" api/brouillon.py   puis brouillon relance
+12:app = FastAPI(title="Brouillon vulnerable", debug=False)   # FAILLE 6 : erreurs detaillees
+
+## Brouillon avec debug=False
+$ python attaques/provoquer_erreur.py http://localhost:8001/v1/predict admin
+HTTP 500 - 21 caracteres de reponse
+reponse                 : Internal Server Error
+
+
+## Version securisee, rejouee une minute plus tard (le 1er essai ci-dessus a recu 429 : la limite de l etape 13 etait atteinte)
+$ python attaques/provoquer_erreur.py https://localhost:8443/v1/predict <CLE>
+HTTP 422 - 151 caracteres de reponse
+reponse                 : {"detail":[{"type":"float_parsing","loc":["body","montant"],"msg":"Input should be a valid number, unable to parse string as a number","input":"abc"}]
+

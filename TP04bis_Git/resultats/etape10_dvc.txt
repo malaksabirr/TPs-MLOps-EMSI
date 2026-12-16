@@ -1,0 +1,37 @@
+--- terminal (Salma, dans atelier-git)
+$ dvc init
+Initialized DVC repository.
+$ git status --short
+A  .dvc/.gitignore
+A  .dvc/config
+A  .dvcignore
+$ git commit -qm 'chore: initialisation DVC'
+$ dvc add data/transactions.csv
+To track the changes with git, run:
+	git add data/transactions.csv.dvc
+To enable auto staging, run:
+	dvc config core.autostage true
+$ cat data/transactions.csv.dvc
+outs:
+- md5: 6203c87193e8cda3ca48b453c49dbca0
+  size: 80901
+  hash: md5
+  path: transactions.csv
+$ git add data/transactions.csv.dvc && git commit -qm "data: transactions sous DVC"   # Git enregistre le pointeur
+$ dvc remote add -d stockage ../stockage-dvc
+Setting 'stockage' as a default remote.
+$ git commit -qam 'chore: stockage DVC'
+$ dvc push
+1 file pushed
+$ git push
+To ../serveur.git
+   2443a7a..25ea9f3  main -> main
+
+--- terminal (le collegue)
+$ git pull -q && ls data   # seulement le pointeur
+transactions.csv.dvc
+$ dvc pull
+A       data/transactions.csv
+1 file fetched and 1 file added
+$ md5 data/transactions.csv
+6203c87193e8cda3ca48b453c49dbca0 data/transactions.csv

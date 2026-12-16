@@ -1,0 +1,15 @@
+## Brouillon
+montant negatif      -> 200  {"fraude":false,"probabilite":0.0011}
+nuit = 7             -> 200  {"fraude":true,"probabilite":0.8899}
+montant gigantesque  -> 500  Traceback (most recent call last):   File "/Users/mac/tp
+champ en plus        -> 200  {"fraude":true,"probabilite":0.8899}
+montant texte        -> 500  Traceback (most recent call last):   File "/Users/mac/tp
+champ manquant       -> 500  Traceback (most recent call last):   File "/Users/mac/tp
+
+## Version securisee
+montant negatif      -> 422  {"detail":[{"type":"greater_than","loc":["body","montant
+nuit = 7             -> 422  {"detail":[{"type":"less_than_equal","loc":["body","nuit
+montant gigantesque  -> 422  {"detail":[{"type":"less_than_equal","loc":["body","mont
+champ en plus        -> 422  {"detail":[{"type":"extra_forbidden","loc":["body","role
+montant texte        -> 422  {"detail":[{"type":"float_parsing","loc":["body","montan
+champ manquant       -> 422  {"detail":[{"type":"missing","loc":["body","nuit"],"msg"

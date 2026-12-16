@@ -1,0 +1,18 @@
+Terminal 3 (worker) apres le clic sur le bouton du flux 1 (Node-RED) :
+Worker 'ProcessWorker 7cb78f93-fc3a-483c-aa38-b796a5ae182e' started!
+16:32:44.343 | INFO    | prefect.flow_runs.worker - Worker 'ProcessWorker 7cb78f93-fc3a-483c-aa38-b796a5ae182e' submitting flow run '68a21881-194a-404f-aa60-312094dc3670'
+16:32:44.715 | INFO    | prefect.flow_runs.worker - Flow run 'purring-cow' submitted to infrastructure
+16:32:47.157 | INFO    | Flow run 'purring-cow' - Running 1 deployment pull step(s)
+16:32:47.168 | INFO    | Flow run 'purring-cow' - Executing deployment step: set_working_directory
+16:32:47.199 | INFO    | Flow run 'purring-cow' - Deployment step 'set_working_directory' completed successfully
+16:32:47.232 | INFO    | Flow run 'purring-cow' - All deployment steps completed successfully
+16:32:49.449 | INFO    | Flow run 'purring-cow' - Beginning flow run 'purring-cow' for flow 'reentrainement-fraude'
+16:32:49.457 | INFO    | Flow run 'purring-cow' - View at http://127.0.0.1:4200/runs/flow-run/68a21881-194a-404f-aa60-312094dc3670
+16:32:51.004 | INFO    | Task run 'rejouer_pipeline-b09' - 'data/transactions.csv.dvc' didn't change, skipping
+16:32:51.009 | INFO    | Task run 'rejouer_pipeline-b09' - Finished in state Completed()
+16:32:51.017 | INFO    | Task run 'lire_metriques-6b5' - Finished in state Completed()
+16:32:51.024 | INFO    | Task run 'valider-197' - F1 0.8636 >= 0.82 : modele accepte
+16:32:51.028 | INFO    | Task run 'valider-197' - Finished in state Completed()
+16:32:51.034 | INFO    | Task run 'notifier-24a' - NOTIFICATION equipe : nouveau modele F1=0.8636
+16:32:51.039 | INFO    | Task run 'notifier-24a' - Finished in state Completed()
+16:32:51.577 | INFO    | Flow run 'purring-cow' - Finished in state Completed()

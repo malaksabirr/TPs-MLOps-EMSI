@@ -1,0 +1,30 @@
+$ sed -i '' 's/max_depth: 12/max_depth: 2/' params.yaml   # modele trop simple
+$ python flow_mlops.py
+16:35:37.434 | INFO    | Flow run 'cinnamon-mushroom' - Beginning flow run 'cinnamon-mushroom' for flow 'reentrainement-fraude'
+16:35:39.141 | INFO    | Task run 'rejouer_pipeline-6a0' - 'data/transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Stage 'evaluer' is cached - skipping run, checking out outputs
+16:35:39.147 | INFO    | Task run 'rejouer_pipeline-6a0' - Finished in state Completed()
+16:35:39.157 | INFO    | Task run 'lire_metriques-7be' - Finished in state Completed()
+16:35:39.166 | ERROR   | Task run 'valider-e73' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+16:35:39.174 | ERROR   | Task run 'valider-e73' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+16:35:39.477 | ERROR   | Flow run 'cinnamon-mushroom' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+16:35:39.521 | INFO    | Flow run 'cinnamon-mushroom' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+
+$ sed -i '' 's/max_depth: 2/max_depth: 12/' params.yaml   # on remet la valeur
+$ python flow_mlops.py
+16:35:41.607 | INFO    | Flow run 'colorful-starling' - Beginning flow run 'colorful-starling' for flow 'reentrainement-fraude'
+16:35:42.911 | INFO    | Task run 'rejouer_pipeline-ca5' - 'data/transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Stage 'evaluer' is cached - skipping run, checking out outputs
+16:35:42.915 | INFO    | Task run 'rejouer_pipeline-ca5' - Finished in state Completed()
+16:35:42.923 | INFO    | Task run 'lire_metriques-959' - Finished in state Completed()
+16:35:42.932 | INFO    | Task run 'valider-b13' - F1 0.8636 >= 0.82 : modele accepte
+16:35:42.935 | INFO    | Task run 'valider-b13' - Finished in state Completed()
+16:35:42.941 | INFO    | Task run 'notifier-a45' - NOTIFICATION equipe : nouveau modele F1=0.8636
+16:35:42.944 | INFO    | Task run 'notifier-a45' - Finished in state Completed()
+16:35:43.641 | INFO    | Flow run 'colorful-starling' - Finished in state Completed()

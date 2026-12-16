@@ -1,0 +1,9 @@
+## Machine (.venv)
+scikit-learn 1.9.1
+fraude-api/models/model.pkl 0.8899
+tp-mlops/models/model.pkl (projet) 0.6738
+## Docker (fraude-api:1.0)
+{"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"d032ef1991a3"}
+## Kubernetes (via le Service, depuis un pod)
+{"fraude":true,"probabilite":0.8899,"version":"2.0","hote":"fraude-api-5646748c6d-9p5bc"}
+pod "appel" deleted from default namespace

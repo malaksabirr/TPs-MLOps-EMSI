@@ -1,0 +1,53 @@
+$ git switch -c essai-a
+Switched to a new branch 'essai-a'
+$ sed -i '' 's/MAX_DEPTH = 14/MAX_DEPTH = 8/' train.py && git commit -qam 'exp: profondeur 8'
+$ git switch main
+Switched to branch 'main'
+$ sed -i '' 's/MAX_DEPTH = 14/MAX_DEPTH = 12/' train.py && git commit -qam 'exp: profondeur 12'
+$ git log --oneline --graph --all --decorate
+* d72da4f (essai-a) exp: profondeur 8
+| * 3fec24c (HEAD -> main) exp: profondeur 12
+|/  
+* 90266fd exp: profondeur 14 (F1 0.8593)
+* 8ea34d2 Revert "exp: profondeur 10 (F1 0.8626)"
+* abfccff (tag: v1) exp: profondeur 10 (F1 0.8626)
+* 1d00b70 feat: generation des donnees et entrainement
+* 3a61e60 docs: ajout du README
+$ git merge essai-a
+Auto-merging train.py
+CONFLICT (content): Merge conflict in train.py
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   train.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+--- train.py (marqueurs de conflit) :
+<<<<<<< HEAD
+MAX_DEPTH = 12 # profondeur des arbres
+=======
+MAX_DEPTH = 8 # profondeur des arbres
+>>>>>>> essai-a
+--- resolution dans l editeur : on garde la ligne MAX_DEPTH = 12 et on supprime les trois marqueurs
+$ grep -c '<<<<<<<' train.py
+0
+$ git add train.py && git commit --no-edit
+[main 2e3750e] Merge branch 'essai-a'
+$ git log --oneline --graph --all --decorate
+*   2e3750e (HEAD -> main) Merge branch 'essai-a'
+|\  
+| * d72da4f (essai-a) exp: profondeur 8
+* | 3fec24c exp: profondeur 12
+|/  
+* 90266fd exp: profondeur 14 (F1 0.8593)
+* 8ea34d2 Revert "exp: profondeur 10 (F1 0.8626)"
+* abfccff (tag: v1) exp: profondeur 10 (F1 0.8626)
+* 1d00b70 feat: generation des donnees et entrainement
+* 3a61e60 docs: ajout du README

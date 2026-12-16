@@ -1,0 +1,20 @@
+TP 6 - mesures complementaires du 15/12/2026 15:35 (mlflow models serve --env-manager local, client src/client.py, 50 appels)
+
+$ python src/client.py 8102   # modele manuel (TP 3) : registre fraude v1 = rf-500-16
+reponse : 200 {'predictions': [1]}
+mediane 52.6 ms
+p95     89.3 ms
+
+$ python src/client.py 8101   # FLAML (fraude-flaml v1), remesure dans les memes conditions
+reponse : 200 {'predictions': [1]}
+mediane 8.5 ms
+p95     9.7 ms
+
+Tailles des modeles (fichier du modele dans les artefacts MLflow) :
+  manuel (fraude v1, rf-500-16) : model.skops  22 063 094 octets = 21,0 Mo
+  H2O    (fraude-h2o v1)        : model.h2o/StackedEnsemble_...  4 792 800 octets = 4,6 Mo (+ serveur H2O Java)
+  FLAML  (fraude-flaml v1)      : model.pkl  43 961 octets = 0,04 Mo (43 Ko)
+
+F1 sur le jeu test (metriques MLflow, experience tp6-automl-deploiement) :
+h2o-automl-10-modeles | 0.859205776173285
+flaml-25-essais | 0.8359375

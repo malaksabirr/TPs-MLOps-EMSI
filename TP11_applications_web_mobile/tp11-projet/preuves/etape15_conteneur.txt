@@ -1,0 +1,10 @@
+$ docker run -d --name fraude-tp11 -p 8000:8000 --env-file .env fraude-api:tp11
+219ced2c55e8f74c425b7c6348c30843aa5ca8949c13c1bcff970fb1358de6dc
+$ docker ps --filter name=fraude-tp11 --format "{{.Names}}  {{.Status}}  {{.Ports}}"
+fraude-tp11  Up 6 seconds  0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+cerealis-ai-web-1  Up 7 minutes  0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+cerealis-ai-api-1  Up 7 minutes (healthy)  0.0.0.0:8010->8000/tcp, [::]:8010->8000/tcp
+synapse-local-db  Up 7 minutes  127.0.0.1:5433->5432/tcp
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"50fc49c1"}

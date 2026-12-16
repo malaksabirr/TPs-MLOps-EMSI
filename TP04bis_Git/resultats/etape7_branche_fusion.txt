@@ -1,0 +1,33 @@
+$ git branch
+* main
+$ git switch -c essai-profondeur-14
+Switched to a new branch 'essai-profondeur-14'
+$ sed -i '' 's/MAX_DEPTH = 6/MAX_DEPTH = 14/' train.py
+$ python train.py
+max_depth 14 | F1 = 0.8593
+$ git commit -am 'exp: profondeur 14 (F1 0.8593)'
+[essai-profondeur-14 90266fd] exp: profondeur 14 (F1 0.8593)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline --graph --all --decorate
+* 90266fd (HEAD -> essai-profondeur-14) exp: profondeur 14 (F1 0.8593)
+* 8ea34d2 (main) Revert "exp: profondeur 10 (F1 0.8626)"
+* abfccff (tag: v1) exp: profondeur 10 (F1 0.8626)
+* 1d00b70 feat: generation des donnees et entrainement
+* 3a61e60 docs: ajout du README
+$ git switch main
+Switched to branch 'main'
+$ grep '^MAX_DEPTH' train.py   # main est intacte
+MAX_DEPTH = 6 # profondeur des arbres
+$ git merge essai-profondeur-14
+Updating 8ea34d2..90266fd
+Fast-forward
+ train.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline --graph --all --decorate
+* 90266fd (HEAD -> main, essai-profondeur-14) exp: profondeur 14 (F1 0.8593)
+* 8ea34d2 Revert "exp: profondeur 10 (F1 0.8626)"
+* abfccff (tag: v1) exp: profondeur 10 (F1 0.8626)
+* 1d00b70 feat: generation des donnees et entrainement
+* 3a61e60 docs: ajout du README
+$ git branch -d essai-profondeur-14
+Deleted branch essai-profondeur-14 (was 90266fd).

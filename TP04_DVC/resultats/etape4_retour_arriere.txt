@@ -1,0 +1,14 @@
+Etape 4 - retour arriere complet (cache DVC local rempli, comme sur le poste de travail)
+$ git checkout v1 && dvc checkout
+M       data/transactions.csv
+$ head -2 data/transactions.csv
+montant,anciennete,freq_24h,nuit,fraude
+493.42,4,3,0,0
+$ git checkout main && dvc checkout
+M       data/transactions.csv
+A       data/prepare/
+A       models/model.pkl
+$ head -2 data/transactions.csv
+montant,anciennete,freq_24h,nuit,fraude
+641.45,4,3,0,0
+493.42 x 1.3 = 641.45 : le couple code + donnees est coherent.

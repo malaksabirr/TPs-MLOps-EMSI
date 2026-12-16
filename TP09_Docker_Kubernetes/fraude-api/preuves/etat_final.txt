@@ -1,0 +1,38 @@
+## Etat final verifie le 2026-12-04 22:59:00
++ kubectl get pods,svc,deploy
+NAME                              READY   STATUS    RESTARTS       AGE
+pod/fraude-api-5646748c6d-p6fjf   1/1     Running   1 (4m4s ago)   11h
+pod/fraude-api-5646748c6d-wdvkf   1/1     Running   1 (4m4s ago)   10h
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/fraude-api   ClusterIP   10.96.190.225   <none>        80/TCP    11h
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP   11h
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/fraude-api   2/2     2            2           11h
++ kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+3         <none>
+5         <none>
+6         <none>
+
++ kubectl get deploy fraude-api -o 'jsonpath={.spec.template.spec.containers[0].image}{"\n"}'
+fraude-api:2.0
++ kubectl get endpoints fraude-api
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME         ENDPOINTS                         AGE
+fraude-api   10.244.0.2:8000,10.244.0.6:8000   11h
++ docker images fraude-api
+REPOSITORY   TAG       IMAGE ID       CREATED        SIZE
+fraude-api   2.1       50919b4122f6   11 hours ago   691MB
+fraude-api   2.0       c89842f9c01a   11 hours ago   691MB
+fraude-api   1.0       cc6f424e2e3b   12 hours ago   691MB
++ kubectl run verif --rm -i --restart=Never --image=fraude-api:1.0 -- python -c '
+import urllib.request as u
+r=u.Request('\''http://fraude-api/predict'\'',data=b'\''{"montant":1800,"anciennete":30,"freq_24h":4,"nuit":1}'\'',headers={'\''Content-Type'\'':'\''application/json'\''})
+print(u.urlopen(r,timeout=20).read().decode())'
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+{"fraude":true,"probabilite":0.8899,"version":"2.0","hote":"fraude-api-5646748c6d-p6fjf"}
+pod "verif" deleted from default namespace

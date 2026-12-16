@@ -1,0 +1,19 @@
+## Terminal 1 (brouillon) : extrait
+2026-12-05 15:51:03,521 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-05 15:51:13,837 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:55844 - "POST /v1/predict HTTP/1.1" 200 OK
+lignes contenant la cle en clair : 111
+
+## Terminal 2 (version securisee) : extrait
+2026-12-05 15:51:03,207 INFO prediction id=14f75d25 version=1.0.0 proba=0.8899 duree_ms=62.9
+INFO:     127.0.0.1:55884 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:55926 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:55952 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+
+## Comptage des codes dans le journal de la version securisee
+  63 HTTP/1.1" 200
+  14 HTTP/1.1" 401
+   7 HTTP/1.1" 422
+  42 HTTP/1.1" 429
+lignes contenant la cle : 0
+lignes contenant montant : 0

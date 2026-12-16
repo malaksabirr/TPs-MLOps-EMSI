@@ -1,0 +1,20 @@
+$ git tag v1 HEAD~1
+$ git tag
+v1
+$ git log --oneline --decorate
+8ea34d2 (HEAD -> main) Revert "exp: profondeur 10 (F1 0.8626)"
+abfccff (tag: v1) exp: profondeur 10 (F1 0.8626)
+1d00b70 feat: generation des donnees et entrainement
+3a61e60 docs: ajout du README
+$ git switch --detach v1
+HEAD is now at abfccff exp: profondeur 10 (F1 0.8626)
+$ grep '^MAX_DEPTH' train.py
+MAX_DEPTH = 10 # profondeur des arbres
+$ git status | head -2
+HEAD detached at v1
+nothing to commit, working tree clean
+$ git switch main
+Previous HEAD position was abfccff exp: profondeur 10 (F1 0.8626)
+Switched to branch 'main'
+$ grep '^MAX_DEPTH' train.py
+MAX_DEPTH = 6 # profondeur des arbres

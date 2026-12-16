@@ -1,0 +1,29 @@
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+11:54:58 {'v2.0': 16} pods: 2 erreurs: 0
+11:55:00 {'v2.0': 17} pods: 2 erreurs: 0
+11:55:02 {'v2.0': 19} pods: 2 erreurs: 0
+11:55:04 {'v2.0': 12} pods: 2 erreurs: 0
+11:55:06 {'v2.0': 18} pods: 2 erreurs: 0
+11:55:08 {'v2.0': 17} pods: 2 erreurs: 0
+11:55:10 {'v2.0': 23} pods: 2 erreurs: 0
+11:55:12 {'v2.0': 20} pods: 2 erreurs: 0
+11:55:14 {'v2.0': 22} pods: 2 erreurs: 0
+11:55:16 {'v2.0': 17} pods: 2 erreurs: 0
+11:55:18 {'v2.0': 22} pods: 2 erreurs: 0
+11:55:20 {'v2.0': 20} pods: 2 erreurs: 0
+11:55:22 {'v2.0': 21} pods: 2 erreurs: 0
+11:55:25 {'v2.0': 21} pods: 2 erreurs: 0
+11:55:27 {'v2.0': 22} pods: 2 erreurs: 0
+11:55:29 {'v2.0': 22} pods: 2 erreurs: 0
+11:55:31 {'v2.0': 21} pods: 2 erreurs: 0
+11:55:33 {'v2.0': 23} pods: 2 erreurs: 0
+11:55:35 {'v2.0': 22} pods: 2 erreurs: 0
+11:55:37 {'v2.0': 23} pods: 2 erreurs: 0
+11:55:39 {'v2.0': 19} pods: 2 erreurs: 0
+11:55:41 {'v2.0': 21} pods: 2 erreurs: 0
+11:55:43 {'v2.0': 22} pods: 2 erreurs: 0
+11:55:45 {'v2.0': 22} pods: 2 erreurs: 0
+11:55:47 {'v2.0': 23} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-5646748c6d-8pnh5': 270, 'fraude-api-5646748c6d-xxs5f': 235}
+pod "client" deleted from default namespace

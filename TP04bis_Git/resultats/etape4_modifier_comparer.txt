@@ -1,0 +1,35 @@
+$ sed -i '' 's/MAX_DEPTH = 6/MAX_DEPTH = 10/' train.py
+$ git status --short
+ M train.py
+$ git diff
+diff --git a/train.py b/train.py
+index d7960a0..02dca4b 100644
+--- a/train.py
++++ b/train.py
+@@ -2,7 +2,7 @@ import pandas as pd
+ from sklearn.ensemble import RandomForestClassifier
+ from sklearn.model_selection import train_test_split
+ from sklearn.metrics import f1_score
+-MAX_DEPTH = 6 # profondeur des arbres
++MAX_DEPTH = 10 # profondeur des arbres
+ df = pd.read_csv('data/transactions.csv')
+ X, y = df.drop(columns='fraude'), df['fraude']
+ Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
+$ python train.py
+max_depth 10 | F1 = 0.8626
+$ git add train.py
+$ git diff   # vide
+$ git diff --staged --stat
+ train.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git commit -m 'exp: profondeur 10 (F1 0.8626)'
+[main abfccff] exp: profondeur 10 (F1 0.8626)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git show --stat HEAD
+
+ train.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline
+abfccff exp: profondeur 10 (F1 0.8626)
+1d00b70 feat: generation des donnees et entrainement
+3a61e60 docs: ajout du README

@@ -1,0 +1,6 @@
+flaml-10s  2026-10-23 10:38:08  outil=flaml, budget_s=10, modele_retenu=lgbm  f1=0.8736, duree_s=10.1
+flaml-60s  2026-10-23 10:39:16  outil=flaml, budget_s=60, modele_retenu=lgbm  f1=0.8636, duree_s=60.2
+flaml-120s  2026-10-23 10:41:22  outil=flaml, budget_s=120, modele_retenu=lgbm  f1=0.8636, duree_s=119.9
+flaml-10s  2026-10-23 10:51:57  outil=flaml, budget_s=10, modele_retenu=lgbm  f1=0.8736, duree_s=10.0
+flaml-60s  2026-10-23 10:53:01  outil=flaml, budget_s=60, modele_retenu=lgbm  f1=0.8636, duree_s=60.0
+flaml-120s  2026-10-23 10:55:05  outil=flaml, budget_s=120, modele_retenu=lgbm  f1=0.8636, duree_s=120.0

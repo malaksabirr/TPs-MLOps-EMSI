@@ -1,0 +1,40 @@
+
+$ date +%H:%M:%S
+11:56:37
+
+$ kubectl set image deployment/fraude-api api=fraude-api:2.0
+deployment.apps/fraude-api image updated
+
+$ kubectl get pods
+NAME                          READY   STATUS              RESTARTS   AGE
+client                        1/1     Running             0          7s
+fraude-api-5646748c6d-9p5bc   0/1     ContainerCreating   0          0s
+fraude-api-7b597b698c-j627c   1/1     Running             0          27s
+fraude-api-7b597b698c-n2wfp   1/1     Running             0          39s
+
+$ kubectl rollout status deployment/fraude-api --timeout=90s
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+deployment "fraude-api" successfully rolled out
+
+$ date +%H:%M:%S
+11:56:59
+
+$ kubectl get pods
+NAME                          READY   STATUS        RESTARTS   AGE
+client                        1/1     Running       0          30s
+fraude-api-5646748c6d-9p5bc   1/1     Running       0          23s
+fraude-api-5646748c6d-p6fjf   1/1     Running       0          12s
+fraude-api-7b597b698c-n2wfp   1/1     Terminating   0          62s
+
+$ kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+3         <none>
+5         <none>
+6         <none>
+

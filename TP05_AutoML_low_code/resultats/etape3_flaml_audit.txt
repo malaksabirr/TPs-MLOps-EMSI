@@ -1,0 +1,6 @@
+$ python - (etape 3 : inspecter la recherche FLAML, budget 60 s)
+modeles essayes : ['lgbm', 'rf', 'xgboost', 'extra_tree', 'xgb_limitdepth', 'sgd', 'lrl1']
+meilleure config : {'n_estimators': 155, 'num_leaves': 4, 'min_child_samples': 4, 'learning_rate': np.float64(0.606270151008681), 'log_max_bin': 9, 'colsample_bytree': np.float64(0.7938312393717447), 'reg_alpha': np.float64(0.004795400427163912), 'reg_lambda': np.float64(1.470535772993826)}
+temps du meilleur essai : 0.03 s
+$ wc -l reports/flaml.log
+       8 reports/flaml.log

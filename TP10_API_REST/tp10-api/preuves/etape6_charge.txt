@@ -1,0 +1,10 @@
+$ python tests/charge.py http://localhost:8000/v1/predict 200 1
+200 requetes, 1 clients : 32 req/s, mediane 29.4 ms, p95 39.9 ms
+
+$ python tests/charge.py http://localhost:8001/v1/predict 200 1
+200 requetes, 1 clients : 14 req/s, mediane 67.4 ms, p95 96.6 ms
+
+$ python appel.py POST http://localhost:8001/v1/predict
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"ec224122"}
+

@@ -1,0 +1,18 @@
+Etape 7 - panne controlee (15/12/2026)
+1. Arret du serveur H2O (terminal 1, Ctrl+C) puis relance de java -jar h2o.jar -port 54321
+
+2. $ python src/client.py 8100   (le point de terminaison H2O tourne toujours)
+reponse : 400
+H2OKeyNotFoundArgumentException:
+Object 'StackedEnsemble_AllModels_1_AutoML_2_20261030_105253' not found in function: predict for argument: model
+
+3. Ctrl+C sur le terminal 3 puis relance de mlflow models serve -m 'models:/fraude-h2o@production' -p 8100 : le modele est recharge dans le nouveau serveur H2O
+$ python src/client.py 8100
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 1.006525147562165e-06, 'p1': 0.9999989934748524}]}
+mediane 260.5 ms
+p95     272.8 ms
+
+4. Meme experience pour FLAML (H2O vient de redemarrer) : $ python src/client.py 8101
+reponse : 200 {'predictions': [1]}
+mediane 9.0 ms
+p95     10.2 ms

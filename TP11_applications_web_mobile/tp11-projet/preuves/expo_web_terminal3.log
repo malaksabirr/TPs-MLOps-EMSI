@@ -1,0 +1,22 @@
+
+> app_mobile@1.0.0 web
+> expo start --web
+
+Node.js (v20.20.2) is outdated and unsupported. Please update to a newer Node.js LTS version (required: >=22.13.0)
+Go to: https://nodejs.org/en/download
+
+Starting project at /Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile
+Unable to run simctl:
+Error: xcrun simctl help exited with non-zero code: 72
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+
+TypeError: _promises(...).default.glob(...) is not a function or its return value is not async iterable
+TypeError: _promises(...).default.glob(...) is not a function or its return value is not async iterable
+    at TypeScriptProjectPrerequisite._queryFirstTypeScriptFileAsync (/Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile/node_modules/expo/node_modules/@expo/cli/build/src/start/doctor/typescript/TypeScriptProjectPrerequisite.js:176:58)
+    at TypeScriptProjectPrerequisite._getSetupRequirements (/Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile/node_modules/expo/node_modules/@expo/cli/build/src/start/doctor/typescript/TypeScriptProjectPrerequisite.js:136:43)
+    at async TypeScriptProjectPrerequisite.assertImplementation (/Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile/node_modules/expo/node_modules/@expo/cli/build/src/start/doctor/typescript/TypeScriptProjectPrerequisite.js:93:24)
+    at async TypeScriptProjectPrerequisite.assertAsync (/Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile/node_modules/expo/node_modules/@expo/cli/build/src/start/doctor/Prerequisite.js:50:28)
+    at async DevServerManager.ensureProjectPrerequisiteAsync (/Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile/node_modules/expo/node_modules/@expo/cli/build/src/start/server/DevServerManager.js:114:16)
+    at async DevServerManager.bootstrapTypeScriptAsync (/Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile/node_modules/expo/node_modules/@expo/cli/build/src/start/server/DevServerManager.js:206:40)
+    at async startAsync (/Users/mac/tp1_MLops/tp-mlops/tp11-projet/app_mobile/node_modules/expo/node_modules/@expo/cli/build/src/start/startAsync.js:179:9)

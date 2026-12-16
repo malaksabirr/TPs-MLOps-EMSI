@@ -1,0 +1,18 @@
+$ md5 data/transactions.csv   # chez nous
+06a6b2728dcfb78f575b97597a72cc9a data/transactions.csv
+$ git clone /chemin/vers/tp-mlops collegue && cd collegue
+$ ls data/
+transactions.csv.dvc
+$ dvc pull
+A       data/prepare/
+A       data/transactions.csv
+A       models/model.pkl
+5 files fetched and 4 files added
+$ ls -l data/transactions.csv
+81373 octets  data/transactions.csv
+$ md5 data/transactions.csv   # chez le collegue
+06a6b2728dcfb78f575b97597a72cc9a data/transactions.csv
+
+Pointeur commite :
+- md5: 06a6b2728dcfb78f575b97597a72cc9a
+  hash: md5

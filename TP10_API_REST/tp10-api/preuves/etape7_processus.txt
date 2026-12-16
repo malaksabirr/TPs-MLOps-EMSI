@@ -1,0 +1,8 @@
+## 1 processus
+$ python tests/charge.py http://localhost:8000/v1/predict 400 20
+400 requetes, 20 clients : 33 req/s, mediane 565.3 ms, p95 914.4 ms
+
+## 2 processus
+$ python tests/charge.py http://localhost:8000/v1/predict 400 20
+400 requetes, 20 clients : 66 req/s, mediane 317.8 ms, p95 443.4 ms
+

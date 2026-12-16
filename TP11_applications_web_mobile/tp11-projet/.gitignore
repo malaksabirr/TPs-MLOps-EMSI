@@ -1,0 +1,11 @@
+api/.env
+.env
+db.sqlite3
+node_modules/
+.expo/
+dist/
+.dart_tool/
+build/
+__pycache__/
+.DS_Store
+app_fraude/

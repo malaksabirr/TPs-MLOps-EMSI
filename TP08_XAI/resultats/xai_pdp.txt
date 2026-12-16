@@ -1,0 +1,3 @@
+$ python src/xai_pdp.py
+montant     PDP de 0.004 a 0.447
+anciennete  PDP de 0.033 a 0.239

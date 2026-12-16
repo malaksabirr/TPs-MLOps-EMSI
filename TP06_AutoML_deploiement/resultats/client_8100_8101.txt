@@ -1,0 +1,25 @@
+$ python src/client.py 8100   # point de terminaison H2O (fraude-h2o@production)
+reponse : 200 {'predictions': [{'predict': 1, 'p0': 1.006525147562165e-06, 'p1': 0.9999989934748524}]}
+mediane 58.6 ms
+p95     282.9 ms
+
+$ python src/client.py 8101   # point de terminaison FLAML (fraude-flaml@production)
+reponse : 200 {'predictions': [1]}
+mediane 14.3 ms
+p95     37.6 ms
+
+--- serie 2
+$ python src/client.py 8100
+mediane 47.6 ms
+p95     282.9 ms
+$ python src/client.py 8101
+mediane 9.5 ms
+p95     10.7 ms
+
+--- serie 3
+$ python src/client.py 8100
+mediane 60.6 ms
+p95     272.7 ms
+$ python src/client.py 8101
+mediane 10.9 ms
+p95     18.4 ms

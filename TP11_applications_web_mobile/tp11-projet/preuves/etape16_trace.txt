@@ -1,0 +1,29 @@
+Etape 15 (suite) - API dans le conteneur fraude-tp11, applications NON modifiees (meme adresse http://localhost:8000)
+  application mobile : Fraude probable, Probabilite 0.8899, modele 1.0.0 - ref. 5e757be6
+  site Django         : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 44f937ae
+
+Etape 16 - Trace de bout en bout
+Reference application : 5e757be6   Reference Django : 44f937ae
+
+$ docker logs fraude-tp11
+2026-12-15 11:43:06,969 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-15 11:43:09,928 INFO prediction id=50fc49c1 version=1.0.0 proba=0.8899 duree_ms=57.9
+INFO:     151.101.128.223:16855 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     151.101.128.223:23240 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-15 11:43:28,351 INFO prediction id=5e757be6 version=1.0.0 proba=0.8899 duree_ms=32.1
+INFO:     151.101.128.223:23240 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-15 11:43:31,004 INFO prediction id=44f937ae version=1.0.0 proba=0.8899 duree_ms=29.7
+INFO:     151.101.128.223:16800 - "POST /v1/predict HTTP/1.1" 200 OK
+
+Base Django (administration /admin/fraude/verification/) :
+date|montant|anciennete|freq_24h|nuit|probabilite|fraude|id_requete
+2026-12-15 11:43:31.173315|1800.0|30|4|1|0.8899|1|44f937ae
+
+Constat : OPTIONS /v1/predict 200 juste avant la prediction 5e757be6 (pre-verification CORS du navigateur) ;
+aucune ligne OPTIONS avant 44f937ae (Django appelle l'API de serveur a serveur).
+Le journal ne contient ni cle ni donnee client : id, version, proba, duree.
+Remarque : l'adresse client vue par le conteneur (151.101.128.223) est celle que donne le reseau de Docker Desktop sur ce poste, pas 172.17.0.1.

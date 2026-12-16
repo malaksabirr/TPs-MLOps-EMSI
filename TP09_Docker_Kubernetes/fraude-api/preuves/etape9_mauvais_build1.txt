@@ -1,0 +1,6 @@
+$ docker build -f Dockerfile.mauvais -t fraude-api:mauvais .
+code retour: 0
+[+] Building 68.4s (8/8) FINISHED                          docker:desktop-linux
+ => CACHED [stage-0 2/4] WORKDIR /app                                      0.0s
+ => [stage-0 3/4] COPY . .                                                 0.1s
+ => [stage-0 4/4] RUN --mount=type=cache,target=/root/.cache/pip pip ins  42.4s

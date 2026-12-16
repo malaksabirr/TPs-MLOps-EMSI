@@ -1,0 +1,4 @@
+REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
+fraude-api   2.1       50919b4122f6   15 minutes ago   691MB
+fraude-api   2.0       c89842f9c01a   17 minutes ago   691MB
+fraude-api   1.0       cc6f424e2e3b   36 minutes ago   691MB

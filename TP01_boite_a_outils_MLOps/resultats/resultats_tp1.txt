@@ -1,0 +1,36 @@
+Etapes 3 et 4 - executions journalisees dans l'experience tp1-decouverte (base MLflow mlflow.db)
+rf-200-8  2026-09-25 11:41:33  19.8 s  F1 = 0.8549  b7851ae94ddf4fe28218579adc107b79
+rf-100-4  2026-09-25 11:45:56  8.6 s  F1 = 0.6634  2562648d42264eba958df42c517d376a
+rf-200-8  2026-09-25 11:46:09  8.8 s  F1 = 0.8549  0d550552f6c248aeb351f9c439d7fd79
+rf-300-12  2026-09-25 11:46:24  8.6 s  F1 = 0.8636  956623fb69bc45e89984b0c6348040f3
+rf-500-16  2026-09-25 11:46:37  10.2 s  F1 = 0.8669  c05f5af093a74544bce38c0b22ff1386
+rf-600-24  2026-09-25 11:46:54  11.1 s  F1 = 0.8636  b942d5f5fdb84273ac1bf1ad4dda1b88
+rf-100-4  2026-09-25 11:56:43  8.8 s  F1 = 0.6634  eab9dc8de9bf4e2bb878f839dde7a93e
+rf-200-8  2026-09-25 11:56:58  8.4 s  F1 = 0.8549  1f28872378d4451da045548abb0956e4
+rf-300-12  2026-09-25 11:57:11  9.7 s  F1 = 0.8636  24e318cfe07349adbe676630a05236e3
+rf-500-16  2026-09-25 11:57:25  9.7 s  F1 = 0.8669  cb26f72216f44a42ad4c452c6e51d3ac
+rf-600-24  2026-09-25 11:57:40  11.4 s  F1 = 0.8636  f6c862cba97346acb209443c159692d3
+
+Etape 5 - registre : fraude-tp1
+version 1  run c05f5af093a74544bce38c0b22ff1386  2026-09-25 11:52:18
+alias @production -> version 1
+
+Etape 6 - rechargement par alias (rejoue le 15/12/2026, serveur MLflow du projet sur le port 5001)
+$ python - (mlflow.pyfunc.load_model("models:/fraude-tp1@production"))
+MlflowException: Failed to enforce schema of data ... with schema '['montant': double (required), 'anciennete': long (required), 'freq_24h': long (required), 'nuit': long (required)]'.
+Error: Incompatible input types for column montant. Can not safely convert int64 to float64.
+
+=> le modele enregistre porte une signature (schema d'entree) : montant doit etre un reel. Correction : 'montant': 8500.0
+$ python - (meme code avec 'montant': 8500.0)
+prediction : [1]   # 1 = transaction suspecte
+
+Etape 7 - pointeur DVC commite au TP 1 (commit 9ecad9b)
+$ git show 9ecad9b:data/transactions.csv.dvc
+outs:
+- md5: 6203c87193e8cda3ca48b453c49dbca0
+  size: 80901
+  hash: md5
+  path: transactions.csv
+taille du pointeur : 97 octets pour un fichier de 80 901 octets
+
+Etape 8 - run_tp1.sh : la 2e serie (11:56:43 -> 11:57:51) correspond a ./run_tp1.sh, qui rejoue donnees.py puis les cinq entrainements d'affilee.

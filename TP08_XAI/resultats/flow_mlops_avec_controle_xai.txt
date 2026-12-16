@@ -1,0 +1,12 @@
+$ python flow_mlops.py   # flux du TP 7 avec le controle d explicabilite du TP 8
+16:36:00.636 | INFO    | Task run 'rejouer_pipeline-baa' - Finished in state Completed()
+16:36:00.645 | INFO    | Task run 'lire_metriques-99e' - Finished in state Completed()
+16:36:00.656 | INFO    | Task run 'valider-838' - F1 0.8636 >= 0.82 : modele accepte
+16:36:00.662 | INFO    | Task run 'valider-838' - Finished in state Completed()
+16:36:02.175 | INFO    | Task run 'expliquer-b76' - Finished in state Completed()
+16:36:02.182 | INFO    | Task run 'controler-4aa' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+16:36:02.185 | INFO    | Task run 'controler-4aa' - explications plausibles : montant en tete (44%)
+16:36:02.188 | INFO    | Task run 'controler-4aa' - Finished in state Completed()
+16:36:02.193 | INFO    | Task run 'notifier-276' - NOTIFICATION equipe : nouveau modele F1=0.8636
+16:36:02.196 | INFO    | Task run 'notifier-276' - Finished in state Completed()
+16:36:02.813 | INFO    | Flow run 'jovial-orca' - Finished in state Completed()

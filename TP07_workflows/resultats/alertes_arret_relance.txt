@@ -1,0 +1,3 @@
+Simulation de panne du flux 2 (15/12/2026) : service du modele (port 8101) arrete a 16:33:07 UTC, relance vers 16:34 UTC.
+Lignes ecrites dans reports/alertes.log pendant la panne : 5.
+Apres la relance du service, aucune nouvelle ligne (verifie a deux reprises a 20 s d'intervalle) : les alertes cessent.

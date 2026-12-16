@@ -1,0 +1,19 @@
+TP 3 - experience tp3-registre (src/train_complet.py)
+rf-200-8  2026-10-09 10:20:15  f1=0.8549, precision=0.9008, recall=0.8134, roc_auc=0.9885  auteur=votre-nom, commit=9ecad9b, jeu_de_donnees=transactions v1  490b7c18fe874a70ab72286458114743
+rf-300-12  2026-10-09 10:20:34  f1=0.8636, precision=0.8769, recall=0.8507, roc_auc=0.9884  auteur=votre-nom, commit=9ecad9b, jeu_de_donnees=transactions v1  161b009101764bd8a2b610a07f24c8e6
+rf-500-16  2026-10-09 10:20:51  f1=0.8669, precision=0.8837, recall=0.8507, roc_auc=0.9872  auteur=votre-nom, commit=9ecad9b, jeu_de_donnees=transactions v1  790103ed55624fa9924ee09f269e2aee
+
+Registre : fraude
+version 1  run 790103ed55624fa9924ee09f269e2aee  rf-500-16
+version 2  run 161b009101764bd8a2b610a07f24c8e6  rf-300-12
+version 3  run 490b7c18fe874a70ab72286458114743  rf-200-8
+alias @staging -> version 2
+alias @production -> version 1
+
+Importances (reports/importances.json, foret 500 arbres / profondeur 16) :
+{
+  "montant": 0.4789,
+  "anciennete": 0.237,
+  "freq_24h": 0.1915,
+  "nuit": 0.0926
+}

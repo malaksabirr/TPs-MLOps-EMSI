@@ -1,0 +1,15 @@
+$ python src/flow_xai.py
+16:20:50.251 | INFO    | Task run 'expliquer-73e' - Finished in state Completed()
+16:20:50.261 | INFO    | Task run 'controler-5eb' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+16:20:50.267 | INFO    | Task run 'controler-5eb' - explications plausibles : montant en tete (44%)
+16:20:50.271 | INFO    | Task run 'controler-5eb' - Finished in state Completed()
+16:20:50.586 | INFO    | Flow run 'indigo-caribou' - Finished in state Completed()
+
+$ python src/flow_xai.py models/model_fuite.pkl data/transactions_fuite.csv
+16:21:06.076 | INFO    | Task run 'expliquer-d9b' - Finished in state Completed()
+16:21:06.082 | INFO    | Task run 'controler-6f7' - importances : statut_enquete 0.754, montant 0.285, nuit 0.056, anciennete 0.046, freq_24h 0.045
+ValueError: variables non autorisees : ['statut_enquete']
+16:21:06.090 | ERROR   | Task run 'controler-6f7' - Finished in state Failed("Task run encountered an exception ValueError: variables non autorisees : ['statut_enquete']")
+ValueError: variables non autorisees : ['statut_enquete']
+16:21:06.317 | INFO    | Flow run 'elastic-mantis' - Finished in state Failed("Flow run encountered an exception: ValueError: variables non autorisees : ['statut_enquete']")
+ValueError: variables non autorisees : ['statut_enquete']

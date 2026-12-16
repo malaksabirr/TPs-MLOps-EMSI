@@ -1,0 +1,13 @@
+Etapes 1 a 3 (deja faites le 29/10/2026)
+$ git config --list | grep user
+user.name=Malak
+user.email=malaksabirr04@gmail.com
+$ git log --oneline
+1d00b70 feat: generation des donnees et entrainement
+3a61e60 docs: ajout du README
+$ python donnees.py
+data/transactions.csv : 5000 lignes, 568 fraudes
+$ python train.py
+max_depth 6 | F1 = 0.8306
+$ git check-ignore -v data/transactions.csv
+.gitignore:1:data/*.csv	data/transactions.csv

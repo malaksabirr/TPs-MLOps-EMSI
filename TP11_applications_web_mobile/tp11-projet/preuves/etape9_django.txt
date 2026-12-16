@@ -1,0 +1,35 @@
+## Etape 9 : site Django (formulaire envoye comme par le navigateur)
+Benali                : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference e2a74136
+montant -5 (serveur)  : Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+250, 84, 1, jour      : Transaction normale : probabilite 0,0 - modele 1.0.0, reference 7d8934f7
+12000, 2, 15, nuit    : Fraude probable : probabilite 1,0 - modele 1.0.0, reference b75f882a
+
+## Journal de l'API pendant ces tests (terminal 1)
+2026-12-05 23:26:26,163 INFO prediction id=e2a74136 version=1.0.0 proba=0.8899 duree_ms=111.1
+INFO:     127.0.0.1:57194 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-05 23:26:26,294 INFO prediction id=7d8934f7 version=1.0.0 proba=0.0000 duree_ms=57.3
+INFO:     127.0.0.1:57200 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-05 23:26:26,349 INFO prediction id=b75f882a version=1.0.0 proba=1.0000 duree_ms=34.3
+INFO:     127.0.0.1:57204 - "POST /v1/predict HTTP/1.1" 200 OK
+
+## API arretee (Ctrl+C dans le terminal 1)
+API arretee           : Service de prediction indisponible, reessayez plus tard.
+(API relancee)
+
+## Historique (table fraude_verification, comme l'administration)
+13 objects imported automatically (use -v 2 for details).
+
+05/12/2026 23:26 12000.0 2 15 oui 1.0 oui b75f882a
+05/12/2026 23:26 250.0 84 1 non 0.0 non 7d8934f7
+05/12/2026 23:26 1800.0 30 4 oui 0.8899 oui e2a74136
+
+## Page d'administration /admin/fraude/verification/ (connexion prof)
+Nom du modèle | Lien pour l'ajout | Lien pour modifier ou voir la liste
+Groupes | Ajouter
+Utilisateurs | Ajouter
+Nom du modèle | Lien pour l'ajout | Lien pour modifier ou voir la liste
+Verifications | Ajouter
+Date | Montant | Anciennete | Freq 24h | Nuit | Probabilite | Fraude | Id requete
+5 décembre 2026 23:26 | 12000,0 | 2 | 15 | 1,0 | b75f882a
+5 décembre 2026 23:26 | 250,0 | 84 | 1 | 0,0 | 7d8934f7
+5 décembre 2026 23:26 | 1800,0 | 30 | 4 | 0,8899 | e2a74136
